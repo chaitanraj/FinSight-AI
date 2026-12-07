@@ -1,22 +1,10 @@
 import React from 'react';
-import { MapPin, Phone, Mail, DollarSign, TrendingUp, PieChart } from 'lucide-react';
+import { MapPin, Phone, Mail, DollarSign } from 'lucide-react';
 import Link from 'next/link';
 
 const Footer = () => {
     return (
         <footer className="relative bg-gradient-to-br from-gray-900 via-emerald-950 to-black text-white overflow-hidden border-t border-emerald-900/30">
-            <div className="absolute inset-0 opacity-5">
-                <div className="absolute top-10 left-10 w-32 h-32 bg-emerald-500 rounded-full blur-3xl"></div>
-                <div className="absolute bottom-20 right-20 w-40 h-40 bg-emerald-400 rounded-full blur-3xl"></div>
-                <div className="absolute top-1/2 left-1/3 w-24 h-24 bg-emerald-300 rounded-full blur-2xl"></div>
-            </div>
-
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <DollarSign className="absolute top-16 right-32 w-8 h-8 text-emerald-500 opacity-10 animate-pulse" />
-                <TrendingUp className="absolute bottom-32 left-16 w-6 h-6 text-emerald-400 opacity-20 animate-bounce" style={{ animationDelay: '1s' }} />
-                <PieChart className="absolute top-1/3 right-16 w-10 h-10 text-emerald-300 opacity-10 animate-pulse" style={{ animationDelay: '2s' }} />
-            </div>
-
             <div className="relative max-w-7xl mx-auto px-6 py-8">
                 <div className="relative max-w-7xl mx-auto px-6 py-4">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">

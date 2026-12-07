@@ -3,7 +3,15 @@ import re
 from dotenv import load_dotenv
 import chromadb
 from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
-from groq import Groq
+from groq import (
+    Groq,
+    APIConnectionError,
+    APIStatusError,
+    APITimeoutError,
+    AuthenticationError,
+    PermissionDeniedError,
+    RateLimitError,
+)
 
 load_dotenv()
 
@@ -17,7 +25,7 @@ chroma_client = chromadb.PersistentClient(path=CHROMA_DIR)
 collection = chroma_client.get_collection(name="langchain", embedding_function=embedding_fn)
 
 # Groq client
-client = Groq(api_key=GROQ_API_KEY) if GROQ_API_KEY else None
+client = Groq(api_key=GROQ_API_KEY, timeout=20.0, max_retries=1) if GROQ_API_KEY else None
 
 
 def groq_generate(prompt: str) -> str:
@@ -39,6 +47,7 @@ def groq_generate(prompt: str) -> str:
 
     seen_models = set()
     last_exc = None
+    last_reason = None
 
     for model_name in candidate_models:
         if not model_name or model_name in seen_models:
@@ -57,17 +66,58 @@ def groq_generate(prompt: str) -> str:
                 if content:
                     return content
 
-        except Exception as exc:
-            exc_text = str(exc).lower()
-            if "invalid api key" in exc_text or "authentication" in exc_text or "unauthorized" in exc_text:
-                raise RuntimeError(
-                    "Invalid GROQ_API_KEY. Update it with a valid Groq key."
-                ) from exc
+            print(f"[groq] model={model_name} returned an empty response", flush=True)
+
+        except AuthenticationError as exc:
+            print(f"[groq] model={model_name} auth error: {exc}", flush=True)
+            raise RuntimeError(
+                "Invalid GROQ_API_KEY. Update it with a valid Groq key."
+            ) from exc
+
+        except PermissionDeniedError as exc:
+            print(f"[groq] model={model_name} permission denied: {exc}", flush=True)
+            last_exc, last_reason = exc, "permission"
+
+        except RateLimitError as exc:
+            print(f"[groq] model={model_name} rate limited: {exc}", flush=True)
+            last_exc, last_reason = exc, "rate_limit"
+
+        except APITimeoutError as exc:
+            print(f"[groq] model={model_name} timed out: {exc}", flush=True)
+            last_exc, last_reason = exc, "timeout"
+
+        except APIConnectionError as exc:
+            print(f"[groq] model={model_name} connection error: {exc}", flush=True)
+            last_exc, last_reason = exc, "connection"
+
+        except APIStatusError as exc:
+            body_text = str(getattr(exc, "body", "") or exc).lower()
+            print(f"[groq] model={model_name} status={exc.status_code} error: {exc}", flush=True)
+            if exc.status_code in (400, 404) and (
+                "decommissioned" in body_text or "model_not_found" in body_text or "does not exist" in body_text
+            ):
+                last_reason = "model"
+            elif exc.status_code >= 500:
+                last_reason = "server"
+            else:
+                last_reason = "status"
             last_exc = exc
 
+        except Exception as exc:
+            print(f"[groq] model={model_name} unexpected error: {exc!r}", flush=True)
+            last_exc, last_reason = exc, "unknown"
+
     if last_exc is not None:
+        messages = {
+            "permission": "Your Groq account does not have access to the configured models.",
+            "rate_limit": "Groq rate limit reached. Please try again in a moment.",
+            "timeout": "Groq took too long to respond. Please try again.",
+            "connection": "Could not reach Groq. Please try again shortly.",
+            "model": "Configured Groq models are unavailable or decommissioned. Update GROQ_MODEL.",
+            "server": "Groq is having issues right now. Please try again later.",
+        }
         raise RuntimeError(
-            "Groq request failed. Verify GROQ_MODEL and model access for your Groq account."
+            messages.get(last_reason, "Groq request failed. Verify GROQ_MODEL and model access for your Groq account.")
         ) from last_exc
 
     return "I don't know."

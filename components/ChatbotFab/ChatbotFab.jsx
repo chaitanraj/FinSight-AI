@@ -46,7 +46,7 @@ export default function ChatbotFab() {
         className="group relative flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-emerald-600 text-white shadow-[0_4px_20px_rgba(16,185,129,0.45)] transition-all duration-300 hover:scale-110 hover:from-emerald-400 hover:to-emerald-500 hover:shadow-[0_6px_30px_rgba(16,185,129,0.6)] active:scale-95 sm:h-[60px] sm:w-[60px]"
       >
         {/* Pulse ring */}
-        <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400/30 duration-[2000ms]" />
+        <span className="absolute inset-0 hidden animate-ping sm:block rounded-full bg-emerald-400/30 duration-[2000ms]" />
 
         {/* Glow backdrop */}
         <span className="absolute -inset-1 rounded-full bg-emerald-500/20 blur-md transition-all duration-300 group-hover:bg-emerald-400/30 group-hover:blur-lg" />
