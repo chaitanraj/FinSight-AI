@@ -181,7 +181,7 @@ def rerank_docs(user_query: str, documents: list, metadatas: list):
         chunk_text += f"\n\nCHUNK {i+1}:\n{text}\n"
 
     prompt = f"""
-Select the BEST 3 chunks that directly contain the answer.
+Select the BEST 5 chunks that directly contain the answer.
 
 Return ONLY chunk numbers as comma-separated values.
 Example: 2,5,6
@@ -210,9 +210,9 @@ Best Chunk Numbers:
             reranked_meta.append(metadatas[idx])
 
     if not reranked_docs:
-        return documents[:3], metadatas[:3]
+        return documents[:5], metadatas[:5]
 
-    return reranked_docs[:3], reranked_meta[:3]
+    return reranked_docs[:5], reranked_meta[:5]
 
 
 def build_prompt(context: str, user_query: str) -> str:
@@ -228,6 +228,8 @@ HOW TO ANSWER:
 - If the question is a general finance topic (e.g. SIP, RD, mutual funds, budgeting tips, tax), answer confidently using your finance knowledge. Do NOT say "not found in documentation".
 - Only say you cannot help if the question is completely outside finance AND not in context.
 - Do NOT invent FinSight AI features not present in context.
+- Features marked as "future scope" in the context are NOT available yet. Never present them as current features.
+- Currently, the ONLY way to add expenses in FinSight AI is manually, using the "Add Expense" button on the Dashboard. There is no bank sync, bank integration, account linking, or CSV import yet.
 - Be concrete, specific, and helpful. Explain concepts clearly for a beginner.
 
 OUTPUT FORMAT:
@@ -300,7 +302,7 @@ def dedupe_sources(sources: list) -> list:
 def get_rag_response(user_query: str):
     rewritten_query = rewrite_query(user_query)
 
-    results = collection.query(query_texts=[rewritten_query], n_results=8)
+    results = collection.query(query_texts=[rewritten_query], n_results=12)
     documents = results.get("documents", [[]])[0]
     metadatas = results.get("metadatas", [[]])[0]
 
