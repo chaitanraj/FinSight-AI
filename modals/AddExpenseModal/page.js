@@ -1,6 +1,6 @@
 'use client';
 import { useState, useRef } from 'react';
-import { X, Check } from 'lucide-react';
+import { X, Check, ChevronDown } from 'lucide-react';
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { toast } from "react-toastify";
@@ -14,6 +14,8 @@ export default function AddExpenseModal({ open, onClose, onSuccess, userId }) {
   const [AiDetected, setAiDetected] = useState(false);
   const [overrode, setOverrode] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [categoryOpen, setCategoryOpen] = useState(false);
+  const mobileCategories = ["Groceries", "Food", "Transport", "Shopping", "Utilities", "Rent", "Entertainment", "Health", "Travel", "Other"];
 
   async function fetchAPI(merchant) {
     try {
@@ -227,7 +229,7 @@ export default function AddExpenseModal({ open, onClose, onSuccess, userId }) {
             <select
               value={category}
               onChange={handleCategoryChange}
-              className="w-full cursor-pointer bg-slate-900 text-white text-sm px-4 py-3 rounded-lg border border-slate-700 focus:outline-none focus:border-slate-600 transition-colors"
+              className="hidden sm:block w-full cursor-pointer bg-slate-900 text-white text-sm px-4 py-3 rounded-lg border border-slate-700 focus:outline-none focus:border-slate-600 transition-colors"
               disabled={isSubmitting}
             >
               <option value="" disabled>
@@ -244,6 +246,40 @@ export default function AddExpenseModal({ open, onClose, onSuccess, userId }) {
               <option value="Travel">Travel</option>
               <option value="Other">Other</option>
             </select>
+            <div className="sm:hidden">
+              <Popover open={categoryOpen} onOpenChange={setCategoryOpen}>
+                <PopoverTrigger asChild>
+                  <button
+                    type="button"
+                    className="w-full bg-slate-800 text-white text-sm px-4 py-3 rounded-lg border border-slate-700 hover:border-slate-600 transition-colors flex items-center justify-between text-left"
+                    disabled={isSubmitting}
+                  >
+                    <span className={!category ? "text-slate-400" : ""}>
+                      {category || (AiDetected ? "Detected by AI" : "Select a category")}
+                    </span>
+                    <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${categoryOpen ? "rotate-180" : ""}`} />
+                  </button>
+                </PopoverTrigger>
+                <PopoverContent className="z-[999] w-[var(--radix-popover-trigger-width)] p-1 bg-slate-900 border-slate-700 rounded-lg">
+                  <div className="max-h-56 overflow-y-auto">
+                    {mobileCategories.map((item) => (
+                      <button
+                        key={item}
+                        type="button"
+                        onClick={() => {
+                          handleCategoryChange({ target: { value: item } });
+                          setCategoryOpen(false);
+                        }}
+                        className={`w-full flex items-center justify-between px-3 py-2.5 rounded-md text-sm text-left transition-colors ${category === item ? "bg-teal-600/20 text-teal-300" : "text-slate-200 active:bg-slate-800"}`}
+                      >
+                        {item}
+                        {category === item && <Check className="w-4 h-4 text-teal-400" />}
+                      </button>
+                    ))}
+                  </div>
+                </PopoverContent>
+              </Popover>
+            </div>
           </div>
 
           {/* AI Detection Indicator */}

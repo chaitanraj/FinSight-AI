@@ -19,7 +19,8 @@ import {
   Carrot,
   Car,
   HeartPulse,
-  HelpCircle
+  HelpCircle,
+  ChevronDown
 } from 'lucide-react';
 import AddExpenseModal from '@/modals/AddExpenseModal/page';
 import ExpenseCalendar from '@/components/GoToCalendar/GoToCalendar';
@@ -250,6 +251,7 @@ export default function Dashboard({ user, expenses = [] }) {
 
 
   const [isAddExpenseOpen, setIsAddExpenseOpen] = useState(false);
+  const [showAllTypes, setShowAllTypes] = useState(false);
   const router = useRouter();
 
   const stats = useMemo(() => {
@@ -409,14 +411,15 @@ export default function Dashboard({ user, expenses = [] }) {
         >
           <h3 className="text-lg sm:text-xl font-semibold text-white mb-3 sm:mb-4">Expense Types</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-            {Object.entries(categoryConfig).map(([category, config], index) => {
+            {Object.entries(categoryConfig).slice(0, showAllTypes ? undefined : 4).map(([category, config], index) => {
               const categoryAmount = stats.categoryBreakdown.find(c => c.category === category)?.amount || 0;
               return (
                 <motion.div
                   key={category}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.5 + index * 0.05 }}
+                  transition={{ delay: showAllTypes && index >= 4 ? (index - 4) * 0.05 : 0.5 + index * 0.05 }}
+                  className={!showAllTypes && index === 3 ? 'lg:hidden' : ''}
                 >
                   <ExpenseTypeCard
                     icon={config.icon}
@@ -428,6 +431,15 @@ export default function Dashboard({ user, expenses = [] }) {
               );
             })}
           </div>
+          {Object.keys(categoryConfig).length > 4 && (
+            <button
+              onClick={() => setShowAllTypes(prev => !prev)}
+              className="mt-3 sm:mt-4 w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-gray-800 bg-gray-900/50 text-sm text-gray-300 hover:text-white hover:border-gray-700 transition-colors"
+            >
+              {showAllTypes ? 'Show less' : `Show all ${Object.keys(categoryConfig).length} types`}
+              <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${showAllTypes ? 'rotate-180' : ''}`} />
+            </button>
+          )}
         </motion.div>
 
         <motion.div
