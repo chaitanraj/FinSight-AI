@@ -16,7 +16,7 @@ from groq import (
 load_dotenv()
 
 GROQ_API_KEY = (os.getenv("GROQ_API_KEY") or "").strip()
-GROQ_MODEL = (os.getenv("GROQ_MODEL") or "meta-llama/llama-4-scout-17b-16e-instruct").strip()
+GROQ_MODEL = (os.getenv("GROQ_MODEL") or "openai/gpt-oss-120b").strip()
 CHROMA_DIR = "chroma_db"
 
 # ONNX-based embeddings (~100MB RAM vs ~500MB+ with PyTorch)
@@ -41,8 +41,8 @@ def groq_generate(prompt: str) -> str:
 
     candidate_models = [
         GROQ_MODEL,
-        "meta-llama/llama-4-maverick-17b-128e-instruct",
-        "llama-3.3-70b-versatile",
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b",
     ]
 
     seen_models = set()
