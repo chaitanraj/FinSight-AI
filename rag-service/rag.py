@@ -54,11 +54,14 @@ def groq_generate(prompt: str) -> str:
             continue
         seen_models.add(model_name)
 
+        extra_params = {"reasoning_effort": "low"} if model_name.startswith("openai/gpt-oss") else {}
+
         try:
             response = client.chat.completions.create(
                 model=model_name,
                 messages=[{"role": "user", "content": prompt}],
                 temperature=0.2,
+                **extra_params,
             )
 
             if response.choices and response.choices[0].message:
