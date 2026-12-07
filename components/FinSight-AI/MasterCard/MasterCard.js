@@ -298,7 +298,7 @@ const MasterCard = () => {
                         </motion.div>
 
                         <div className="relative z-10 space-y-3">
-                          <div className="h-[8vh] mb-5">
+                          <div className="mb-3 sm:mb-5 sm:h-[8vh]">
                             <p className="text-sm text-gray-100 leading-relaxed">
                               {insight.message}
                             </p>
@@ -349,7 +349,7 @@ const MasterCard = () => {
                                 )}
                               </div>
                               <button
-                                className="cursor-pointer absolute bottom-3 right-3 text-md text-blue-400 hover:text-blue-300 flex items-center gap-1 transition-colors z-20"
+                                className="cursor-pointer ml-auto w-fit sm:absolute sm:bottom-3 sm:right-3 text-md text-blue-400 hover:text-blue-300 flex items-center gap-1 transition-colors z-20"
                               >
                                 <span>More info</span>
                                 <ChevronRight className="w-3 h-3" />

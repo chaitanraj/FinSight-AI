@@ -13,7 +13,6 @@ import {
   ChartBar,
   ArrowLeft,
   Trash2,
-  ChevronDown,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 
@@ -25,7 +24,6 @@ const Chat = () => {
   const [query, setQuery] = useState("");
   const [listening, setListening] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
-  const [showAllActions, setShowAllActions] = useState(false);
 
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
@@ -270,26 +268,26 @@ const Chat = () => {
             </div>
           </div>
 
-          <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto bg-gradient-to-b from-[#050806]/70 via-[#040605]/85 to-[#010202] p-3 sm:h-[62vh] sm:min-h-[420px] sm:max-h-[680px] sm:flex-none sm:p-5">
-            <div className="animate-fadeIn mb-4 flex items-start gap-3 sm:mb-5">
+          <div className="custom-scrollbar flex min-h-0 flex-1 flex-col overflow-y-auto sm:block bg-gradient-to-b from-[#050806]/70 via-[#040605]/85 to-[#010202] p-3 sm:h-[62vh] sm:min-h-[420px] sm:max-h-[680px] sm:flex-none sm:p-5">
+            <div className={`animate-fadeIn flex items-start gap-3 ${messages.length === 0 ? "my-auto sm:mt-0 sm:mb-5" : "mb-4 sm:mb-5"}`}>
               <div className="hidden shrink-0 rounded-lg border border-emerald-900/40 bg-black/45 p-2 shadow-lg sm:block">
                 <Bot className="text-emerald-300" size={18} />
               </div>
 
               <div className="w-full rounded-xl rounded-tl-sm border border-emerald-900/35 bg-gradient-to-br from-[#0c1412]/90 to-[#0a1110]/75 p-3 shadow-xl sm:p-4">
-                <p className="mb-3 text-[13px] leading-relaxed text-slate-100/90 sm:mb-4 sm:text-sm">
+                <p className="mb-3 text-center text-[13px] leading-relaxed text-slate-100/90 sm:mb-4 sm:text-left sm:text-sm">
                   Hello. I am <span className="font-semibold text-emerald-300">FIN-AI</span>. Ask me anything about budgeting, forecasting, and smarter spending decisions.
                 </p>
 
                 {messages.length === 0 && (
                   <div className="mt-3 border-t border-slate-800/80 pt-3 sm:mt-4 sm:pt-4">
-                    <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-300 sm:mb-3">Quick Actions</h3>
+                    <h3 className="mb-2 text-center sm:text-left text-xs font-semibold uppercase tracking-wide text-slate-300 sm:mb-3">Quick Actions</h3>
                     <div className="grid grid-cols-2 gap-2">
                       {quickActions.map((action, idx) => (
                         <button
                           key={idx}
                           onClick={() => handleQuickAction(action.query)}
-                          className={`group ${idx >= 2 && !showAllActions ? "hidden sm:block" : ""} rounded-lg border border-slate-800/70 bg-gradient-to-br from-[#0e1614]/90 to-[#0b1211]/80 p-2 text-left sm:p-3 transition-all duration-200 hover:-translate-y-[1px] hover:border-emerald-800/45 hover:from-[#111a18] hover:to-[#0d1513]`}
+                          className={`group rounded-lg border border-slate-800/70 bg-gradient-to-br from-[#0e1614]/90 to-[#0b1211]/80 p-2 text-left sm:p-3 transition-all duration-200 hover:-translate-y-[1px] hover:border-emerald-800/45 hover:from-[#111a18] hover:to-[#0d1513]`}
                         >
                           <div className="flex items-center gap-2 sm:items-start sm:gap-2.5">
                             <div className="shrink-0 rounded-md bg-emerald-900/30 p-1 text-emerald-300 sm:p-1.5 transition-colors group-hover:bg-emerald-800/40 group-hover:text-emerald-100">
@@ -306,14 +304,6 @@ const Chat = () => {
                         </button>
                       ))}
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => setShowAllActions((prev) => !prev)}
-                      className="mt-2 flex w-full items-center justify-center gap-1 text-[11px] font-medium text-slate-400 transition hover:text-emerald-200 sm:hidden"
-                    >
-                      {showAllActions ? "Show less" : "More suggestions"}
-                      <ChevronDown size={14} className={`transition-transform duration-200 ${showAllActions ? "rotate-180" : ""}`} />
-                    </button>
                   </div>
                 )}
               </div>

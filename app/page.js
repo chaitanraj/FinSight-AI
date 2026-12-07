@@ -57,34 +57,13 @@ export default function Home() {
               </div>
 
 
-              {/* Trust Badges */}
-              <div>
-                <p className="text-sm text-gray-400 mb-4">Powered by advanced machine learning models</p>
-                <div className="flex flex-wrap gap-8 items-center opacity-60">
-                  <div className="flex items-center gap-2">
-                    <Shield className="w-5 h-5 text-gray-400" />
-                    <span className="font-semibold text-gray-300">Secure</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CreditCard className="w-5 h-5 text-gray-400" />
-                    <span className="font-semibold text-gray-300">Smart</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <BarChart3 className="w-5 h-5 text-gray-400" />
-                    <span className="font-semibold text-gray-300">Predictive</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <TrendingUp className="w-5 h-5 text-gray-400" />
-                    <span className="font-semibold text-gray-300">Accurate</span>
-                  </div>
-                </div>
-              </div>
+        
             </div>
 
 
             {/* Right Content - Phone Mockup */}
             <div
-              className={`relative transition-all duration-1000 delay-300 transform ${
+              className={`relative hidden sm:block transition-all duration-1000 delay-300 transform ${
                 isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
               }`}
             >

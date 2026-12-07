@@ -65,7 +65,7 @@ const Page = () => {
                 <Image
                   src={"/logo2.png"}
                   alt="FinSight-AI Logo"
-                  className='h-30 w-auto object-contain transition-transform duration-300 hover:scale-105'
+                  className='h-24 sm:h-30 w-auto object-contain transition-transform duration-300 hover:scale-105'
                   width={120}
                   height={70}
                 />
