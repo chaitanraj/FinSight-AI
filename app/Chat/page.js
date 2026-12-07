@@ -123,6 +123,11 @@ const Chat = () => {
 
       const data = await res.json();
 
+      if (res.status === 429 && data?.code === "hibernating") {
+        setMessages((prev) => [...prev, { answer: data.error, summary: "", body: "", highlights: [], sources: [] }]);
+        return;
+      }
+
       if (!res.ok) {
         throw new Error(data?.error || "chat_request_failed");
       }

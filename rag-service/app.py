@@ -1,7 +1,7 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 import os
-from rag import get_rag_response
+from rag import get_rag_response, GroqQuotaError
 
 app = Flask(__name__)
 CORS(app, resources={
@@ -34,6 +34,8 @@ def rag_chat():
         result = get_rag_response(user_query)
         return jsonify(result), 200
 
+    except GroqQuotaError as e:
+        return jsonify({"error": str(e), "code": "hibernating"}), 429
     except RuntimeError as e:
         return jsonify({"error": str(e)}), 503
     except Exception:

@@ -17,6 +17,12 @@ load_dotenv()
 
 GROQ_API_KEY = (os.getenv("GROQ_API_KEY") or "").strip()
 GROQ_MODEL = (os.getenv("GROQ_MODEL") or "openai/gpt-oss-120b").strip()
+GROQ_FAST_MODEL = (os.getenv("GROQ_FAST_MODEL") or "openai/gpt-oss-20b").strip()
+HIBERNATING_MESSAGE = "Fin-AI is hibernating for now. Try again in a few hrs."
+
+
+class GroqQuotaError(RuntimeError):
+    pass
 CHROMA_DIR = "chroma_db"
 
 # ONNX-based embeddings (~100MB RAM vs ~500MB+ with PyTorch)
@@ -28,7 +34,7 @@ collection = chroma_client.get_collection(name="langchain", embedding_function=e
 client = Groq(api_key=GROQ_API_KEY, timeout=20.0, max_retries=1) if GROQ_API_KEY else None
 
 
-def groq_generate(prompt: str) -> str:
+def groq_generate(prompt: str, fast: bool = False) -> str:
     if client is None:
         raise RuntimeError(
             "Groq API key is missing. Set GROQ_API_KEY."
@@ -39,7 +45,7 @@ def groq_generate(prompt: str) -> str:
             "Detected a Google key (AIza) for Groq. Configure GROQ_API_KEY with a valid Groq key."
         )
 
-    candidate_models = [
+    candidate_models = [GROQ_FAST_MODEL, GROQ_MODEL] if fast else [
         GROQ_MODEL,
         "openai/gpt-oss-120b",
         "openai/gpt-oss-20b",
@@ -111,6 +117,8 @@ def groq_generate(prompt: str) -> str:
             last_exc, last_reason = exc, "unknown"
 
     if last_exc is not None:
+        if last_reason == "rate_limit":
+            raise GroqQuotaError(HIBERNATING_MESSAGE) from last_exc
         messages = {
             "permission": "Your Groq account does not have access to the configured models.",
             "rate_limit": "Groq rate limit reached. Please try again in a moment.",
@@ -145,7 +153,7 @@ Output format:
 
 Rewritten Query:
 """
-    raw = groq_generate(prompt)
+    raw = groq_generate(prompt, fast=True)
     return normalize_rewritten_query(raw, user_query)
 
 
@@ -195,7 +203,7 @@ Chunks:
 Best Chunk Numbers:
 """
 
-    response = groq_generate(prompt)
+    response = groq_generate(prompt, fast=True)
 
     indices = []
     for part in response.split(","):
@@ -230,6 +238,7 @@ HOW TO ANSWER:
 - Do NOT invent FinSight AI features not present in context.
 - Features marked as "future scope" in the context are NOT available yet. Never present them as current features.
 - Currently, the ONLY way to add expenses in FinSight AI is manually, using the "Add Expense" button on the Dashboard. There is no bank sync, bank integration, account linking, or CSV import yet.
+- FinSight AI is completely free. There is no pricing, no paid plan, no premium tier, and no subscription.
 - Be concrete, specific, and helpful. Explain concepts clearly for a beginner.
 
 OUTPUT FORMAT:
