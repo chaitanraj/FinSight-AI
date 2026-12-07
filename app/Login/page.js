@@ -279,7 +279,8 @@ function LoginPage() {
                                 <button
                                     onClick={handleSubmit}
                                     disabled={isLoggingIn}
-                                    className="w-full flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3 px-4 rounded-lg shadow-lg shadow-emerald-500/20 mt-6 transition-transform duration-200 hover:scale-105 active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:scale-100"
+                                    className="w-full flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3 px-4 rounded-lg shadow-lg shadow-emerald-500/20 mt-6 transition-transform duration-200 hover:scale-105 cursor-pointer
+                                    active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:scale-100"
                                 >
                                     {isLoggingIn ? (
                                         <>
@@ -296,7 +297,7 @@ function LoginPage() {
                             <div className="mt-6 text-center">
                                 <p className="text-gray-400">
                                     Don&apos;t have an account?{' '}
-                                    <Link href="/Signup" className="text-emerald-400 hover:text-emerald-300 font-semibold">
+                                    <Link href="/Signup" className="text-emerald-400 cursor-pointer hover:text-emerald-300 font-semibold">
                                         SignUp now!
                                     </Link>
                                 </p>
