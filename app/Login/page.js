@@ -1,5 +1,5 @@
 "use client";
-import { Github, Apple } from 'lucide-react';
+import { Github, Apple, Loader2 } from 'lucide-react';
 import { signIn, useSession } from "next-auth/react"
 import { FcGoogle } from "react-icons/fc";
 import { motion } from 'framer-motion';
@@ -16,6 +16,7 @@ function LoginPage() {
     const [password, setPassword] = useState("");
     const [isGoogleLoading, setIsGoogleLoading] = useState(false);
     const [isSyncing, setIsSyncing] = useState(false);
+    const [isLoggingIn, setIsLoggingIn] = useState(false);
     const hasSynced = useRef(false);
     const router = useRouter();
     const { login, isLoggedIn } = useContext(AuthContext);
@@ -88,6 +89,7 @@ function LoginPage() {
             return;
         }
 
+        setIsLoggingIn(true);
         try {
             const res = await fetch(`/api/login`, {
                 method: "POST",
@@ -106,10 +108,12 @@ function LoginPage() {
                 router.push("/");
             } else {
                 toast.error(data?.message || "Login failed");
+                setIsLoggingIn(false);
             }
         } catch (err) {
             console.error("Error:", err);
             toast.error("Server error");
+            setIsLoggingIn(false);
         }
     };
 
@@ -274,9 +278,17 @@ function LoginPage() {
 
                                 <button
                                     onClick={handleSubmit}
-                                    className="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3 px-4 rounded-lg shadow-lg shadow-emerald-500/20 mt-6 transition-transform duration-200 hover:scale-105 active:scale-95"
+                                    disabled={isLoggingIn}
+                                    className="w-full flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3 px-4 rounded-lg shadow-lg shadow-emerald-500/20 mt-6 transition-transform duration-200 hover:scale-105 active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:scale-100"
                                 >
-                                    Login
+                                    {isLoggingIn ? (
+                                        <>
+                                            <Loader2 className="w-5 h-5 animate-spin" />
+                                            Logging in...
+                                        </>
+                                    ) : (
+                                        "Login"
+                                    )}
                                 </button>
                             </div>
 
