@@ -210,7 +210,7 @@ function LoginPage() {
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.6, ease: "easeOut" }}
                     >
-                        <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl border border-gray-700/50 p-8 shadow-2xl">
+                        <div className="bg-black/60 backdrop-blur-sm rounded-2xl border border-gray-700/50 p-8 shadow-2xl">
                             {/* Header */}
                             <div className="mb-8">
                                 <h1 className="text-3xl font-bold text-white mb-2">
@@ -225,7 +225,7 @@ function LoginPage() {
                                 <button
                                     onClick={handleGoogleLogin}
                                     disabled={isGoogleLoading || isSyncing}
-                                    className="w-full cursor-pointer flex items-center justify-center gap-3 bg-gray-900 hover:bg-black text-white font-semibold py-3 px-4 rounded-lg border border-gray-700 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                                    className="w-full cursor-pointer flex items-center justify-center gap-3 bg-[#292f3d] hover:bg-gray-900 text-white font-semibold py-3 px-4 rounded-lg border border-gray-700 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
                                     <FcGoogle className="w-5 h-5" />
                                     {isSyncing ? "Signing you in..." : isGoogleLoading ? "Connecting..." : "Continue with Google"}
@@ -238,7 +238,7 @@ function LoginPage() {
                                     <div className="w-full border-t border-gray-700"></div>
                                 </div>
                                 <div className="relative flex justify-center text-sm">
-                                    <span className="px-4 bg-gray-800/50 text-gray-400">
+                                    <span className="px-4 bg-black/60 text-gray-400">
                                         Or continue with email
                                     </span>
                                 </div>

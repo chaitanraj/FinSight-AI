@@ -64,7 +64,7 @@ export default function Contact() {
 
         {/* Left Column: Contact Info */}
         <div>
-          <div className="bg-gray-800/40 backdrop-blur-sm border border-gray-700/50 rounded-3xl p-8 mb-8">
+          <div className="bg-black/60 backdrop-blur-sm border border-gray-700/50 rounded-3xl p-8 mb-8">
             <h3 className="text-2xl font-bold text-white mb-6">Contact Information</h3>
 
             <div className="space-y-8">
@@ -112,13 +112,13 @@ export default function Contact() {
             <div className="mt-10 pt-8 border-t border-gray-700/50">
               <p className="text-sm text-gray-400 mb-4">Follow us for updates</p>
               <div className="flex gap-4">
-                <a href="#" className="w-10 h-10 rounded-full bg-gray-800 border border-gray-700 flex items-center justify-center text-gray-400 hover:bg-gray-700 hover:text-white transition-all hover:-translate-y-1">
+                <a href="#" className="w-10 h-10 rounded-full bg-[#353e4b] border border-gray-700 flex items-center justify-center text-gray-400 hover:bg-gray-700 hover:text-white transition-all hover:-translate-y-1">
                   <Twitter className="w-5 h-5" />
                 </a>
-                <a href="#" className="w-10 h-10 rounded-full bg-gray-800 border border-gray-700 flex items-center justify-center text-gray-400 hover:bg-gray-700 hover:text-white transition-all hover:-translate-y-1">
+                <a href="#" className="w-10 h-10 rounded-full bg-[#353e4b] border border-gray-700 flex items-center justify-center text-gray-400 hover:bg-gray-700 hover:text-white transition-all hover:-translate-y-1">
                   <Github className="w-5 h-5" />
                 </a>
-                <a href="#" className="w-10 h-10 rounded-full bg-gray-800 border border-gray-700 flex items-center justify-center text-gray-400 hover:bg-gray-700 hover:text-white transition-all hover:-translate-y-1">
+                <a href="#" className="w-10 h-10 rounded-full bg-[#353e4b] border border-gray-700 flex items-center justify-center text-gray-400 hover:bg-gray-700 hover:text-white transition-all hover:-translate-y-1">
                   <Linkedin className="w-5 h-5" />
                 </a>
               </div>
@@ -128,7 +128,7 @@ export default function Contact() {
 
         {/* Right Column: Contact Form */}
         <div className="relative">
-          <div className="bg-gray-900 mb-10 border border-gray-800 rounded-3xl p-8 shadow-2xl relative z-10">
+          <div className="bg-black/60 mb-10 border border-gray-800 rounded-3xl p-8 shadow-2xl relative z-10">
             <h3 className="text-2xl font-bold text-white mb-2">Send us a message</h3>
             <p className="text-gray-400 mb-8">Fill out the form below and we'll get back to you shortly.</p>
 

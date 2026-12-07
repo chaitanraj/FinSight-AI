@@ -198,7 +198,7 @@ const MasterCard = () => {
               transition={{ delay: 0.3 }}
               className="mb-8"
             >
-              <div className="bg-gray-900/50 backdrop-blur border border-gray-800 rounded-2xl p-6">
+              <div className="bg-black/60 backdrop-blur border border-gray-800 rounded-2xl p-6">
                 <div className="flex items-center gap-3 mb-6">
                   <motion.div
                     animate={{

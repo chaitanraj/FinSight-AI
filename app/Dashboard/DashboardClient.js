@@ -166,7 +166,7 @@ const PieChart = ({ data, total }) => {
 const ExpenseTypeCard = ({ icon: Icon, label, amount, color }) => (
   <motion.div
     whileHover={{ scale: 1.05, y: -2 }}
-    className="bg-gray-900/50 backdrop-blur border border-gray-800 rounded-xl p-3 sm:p-4 hover:border-emerald-500/30 transition-all cursor-pointer"
+    className="bg-black/60 backdrop-blur border border-gray-800 rounded-xl p-3 sm:p-4 hover:border-emerald-500/30 transition-all cursor-pointer"
   >
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-2 sm:gap-3">
@@ -364,7 +364,7 @@ export default function Dashboard({ user, expenses = [] }) {
             transition={{ delay: 0.2 }}
             className="lg:col-span-2"
           >
-            <div className="bg-gray-900/50 backdrop-blur border border-gray-800 rounded-2xl p-4 sm:p-4 h-full">
+            <div className="bg-black/60 backdrop-blur border border-gray-800 rounded-2xl p-4 sm:p-4 h-full">
               <h3 className="text-lg sm:text-xl font-semibold text-white mb-4 sm:mb-6">Spending by Category</h3>
               <div className="flex flex-col lg:flex-row items-center justify-center lg:justify-around gap-6 sm:gap-8">
                 <div className="flex-shrink-0">
@@ -434,7 +434,7 @@ export default function Dashboard({ user, expenses = [] }) {
           {Object.keys(categoryConfig).length > 4 && (
             <button
               onClick={() => setShowAllTypes(prev => !prev)}
-              className="mt-3 sm:mt-4 w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-gray-800 bg-gray-900/50 text-sm text-gray-300 hover:text-white hover:border-gray-700 transition-colors"
+              className="mt-3 sm:mt-4 w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-gray-800 bg-[#292f3d]/50 text-sm text-gray-300 hover:text-white hover:border-gray-700 transition-colors"
             >
               {showAllTypes ? 'Show less' : `Show all ${Object.keys(categoryConfig).length} types`}
               <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${showAllTypes ? 'rotate-180' : ''}`} />
@@ -447,7 +447,7 @@ export default function Dashboard({ user, expenses = [] }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
         >
-          <div className="bg-gray-900/50 backdrop-blur border border-gray-800 rounded-2xl p-4 sm:p-6">
+          <div className="bg-black/60 backdrop-blur border border-gray-800 rounded-2xl p-4 sm:p-6">
             <div className="flex items-center justify-between mb-4 sm:mb-6 flex-wrap gap-3">
               <h3 className="text-lg sm:text-xl font-semibold text-white">All Expenses</h3>
 

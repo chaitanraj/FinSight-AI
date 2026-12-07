@@ -34,7 +34,7 @@ export default function Home() {
               }`}
             >
               <div className="flex justify-center sm:inline-block mb-6">
-                <span className="px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-sm font-medium text-gray-200 shadow-sm border border-emerald-500/20">
+                <span className="px-4 py-2 bg-black/40 backdrop-blur-sm rounded-full text-sm font-medium text-gray-200 shadow-sm border border-emerald-500/20">
                   AI-Powered Financial Intelligence
                 </span>
               </div>
@@ -51,7 +51,7 @@ export default function Home() {
                   Chat with Fin-AI
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
-                <Link href="/Features" className="cursor-pointer px-8 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white text-center border border-emerald-500/30 rounded-full cursor-pointer font-semibold transition-all duration-300 shadow-md hover:shadow-emerald-200/20 hover:shadow-l hover:scale-105">
+                <Link href="/Features" className="cursor-pointer px-8 py-4 bg-black/60 hover:bg-black/45 backdrop-blur-sm text-white text-center border border-emerald-500/30 rounded-full cursor-pointer font-semibold transition-all duration-300 shadow-md hover:shadow-emerald-200/20 hover:shadow-l hover:scale-105">
                   See How AI Works
                 </Link>
               </div>
@@ -69,8 +69,8 @@ export default function Home() {
             >
               <div className="relative mx-auto max-w-sm lg:max-w-md">
                 {/* Main Phone */}
-                <div className="bg-gray-900/60 backdrop-blur-sm border border-emerald-500/20 rounded-3xl hover:shadow-2xl hover:border-emerald-500/40  shadow-2xl p-3 transform hover:scale-105 transition-transform duration-500">
-                  <div className="bg-gray-800/90 rounded-[2rem] p-6 h-[600px] relative overflow-hidden">
+                <div className="bg-black/60 backdrop-blur-sm border border-emerald-500/20 rounded-3xl hover:shadow-2xl hover:border-emerald-500/40  shadow-2xl p-3 transform hover:scale-105 transition-transform duration-500">
+                  <div className="bg-gray-900/80 rounded-[2rem] p-6 h-[600px] relative overflow-hidden">
                     {/* Phone Header */}
                     <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-gray-900 rounded-b-3xl"></div>
 
@@ -108,9 +108,9 @@ export default function Home() {
                           { icon: PieChart, label: 'Report' },
                           { icon: BarChart3, label: 'Anomalies' }
                         ].map((item, i) => (
-                          <div key={i} className="bg-white rounded-2xl p-4 text-center shadow-sm hover:shadow-md transition-shadow">
-                            <item.icon className="w-6 h-6 mx-auto mb-2 text-emerald-600" />
-                            <p className="text-xs text-gray-600">{item.label}</p>
+                          <div key={i} className="bg-black/30 border border-emerald-500/15 rounded-2xl p-4 text-center shadow-sm hover:shadow-md transition-shadow">
+                            <item.icon className="w-6 h-6 mx-auto mb-2 text-emerald-400" />
+                            <p className="text-xs text-gray-300">{item.label}</p>
                           </div>
                         ))}
                       </div>
@@ -120,12 +120,12 @@ export default function Home() {
                       <div className="space-y-3">
                         <h3 className="text-sm font-semibold text-white-700">Recent AI Insights</h3>
                         {[
-                          { name: 'Unusual Spike', amount: 'Warning', color: 'bg-red-100 text-red-600' },
-                          { name: 'Shopping Trend', amount: '+15%', color: 'bg-green-100 text-green-600' },
-                          { name: 'Predicted Bills', amount: '$450', color: 'bg-blue-100 text-blue-600' }
+                          { name: 'Unusual Spike', amount: 'Warning', color: 'bg-red-500/15 text-red-400' },
+                          { name: 'Shopping Trend', amount: '+15%', color: 'bg-green-500/15 text-green-400' },
+                          { name: 'Predicted Bills', amount: '$450', color: 'bg-blue-500/15 text-blue-400' }
                         ].map((item, i) => (
-                          <div key={i} className="bg-white rounded-xl p-3 flex justify-between items-center shadow-sm">
-                            <span className="text-sm font-medium text-gray-700">{item.name}</span>
+                          <div key={i} className="bg-black/30 border border-emerald-500/15 rounded-xl p-3 flex justify-between items-center shadow-sm">
+                            <span className="text-sm font-medium text-gray-200">{item.name}</span>
                             <span className={`text-sm font-bold ${item.color} px-3 py-1 rounded-lg`}>{item.amount}</span>
                           </div>
                         ))}
@@ -133,7 +133,7 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
-                <div className="absolute -right-4 top-32 bg-white rounded-3xl shadow-xl p-4 w-40 transform hover:scale-105 transition-transform duration-500 hidden lg:block">
+                <div className="absolute -right-4 top-32 bg-black/70 border border-emerald-500/20 rounded-3xl shadow-xl p-4 w-40 transform hover:scale-105 transition-transform duration-500 hidden lg:block">
                   <div className="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl p-4 text-white">
                     <BarChart3 className="w-6 h-6 mb-2" />
                     <p className="text-xs mb-1">Prediction Accuracy</p>
@@ -182,7 +182,7 @@ export default function Home() {
             ].map((feature, i) => (
               <div
                 key={i}
-                className={`group bg-gray-900/60 backdrop-blur-sm border border-emerald-500/20 rounded-3xl p-8 shadow-lg hover:shadow-2xl hover:border-emerald-500/40 transition-all duration-500 hover:-translate-y-2 animate-fadeInUp`}
+                className={`group bg-black/60 backdrop-blur-sm border border-emerald-500/20 rounded-3xl p-8 shadow-lg hover:shadow-2xl hover:border-emerald-500/40 transition-all duration-500 hover:-translate-y-2 animate-fadeInUp`}
                 style={{ animationDelay: `${feature.delay}ms` }}
               >
                 <div className="w-14 h-14 bg-emerald-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-gradient-to-br group-hover:from-emerald-600 group-hover:to-emerald-500 transition-all duration-300">
@@ -339,7 +339,7 @@ export default function Home() {
             ].map((trust, i) => (
               <div
                 key={i}
-                className="group bg-gray-900/60 backdrop-blur-sm border border-emerald-500/20 rounded-3xl p-8 text-center hover:border-emerald-500/40 transition-all duration-500 hover:-translate-y-2"
+                className="group bg-black/60 backdrop-blur-sm border border-emerald-500/20 rounded-3xl p-8 text-center hover:border-emerald-500/40 transition-all duration-500 hover:-translate-y-2"
               >
                 <div className="w-16 h-16 bg-emerald-500/10 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-gradient-to-br group-hover:from-emerald-600 group-hover:to-emerald-500 transition-all duration-300">
                   <trust.icon className="w-8 h-8 text-emerald-400 group-hover:text-white transition-colors duration-300" />
@@ -402,7 +402,7 @@ export default function Home() {
             ].map((faq, i) => (
               <div
                 key={i}
-                className="bg-gray-900/60 backdrop-blur-sm border border-emerald-500/20 rounded-2xl overflow-hidden hover:border-emerald-500/40 transition-all duration-300 cursor-pointer"
+                className="bg-black/60 backdrop-blur-sm border border-emerald-500/20 rounded-2xl overflow-hidden hover:border-emerald-500/40 transition-all duration-300 cursor-pointer"
               >
                 <button
                   onClick={() => toggleFaq(i)}

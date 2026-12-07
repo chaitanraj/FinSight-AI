@@ -78,7 +78,7 @@ export default function About() {
 
           <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
             {/* Model 1: Categorization */}
-            <motion.div variants={itemVariants} className="bg-gray-900/60 backdrop-blur-sm border border-emerald-500/20 rounded-3xl p-6 sm:p-8 hover:border-emerald-500/40 transition-colors">
+            <motion.div variants={itemVariants} className="bg-black/60 backdrop-blur-sm border border-emerald-500/20 rounded-3xl p-6 sm:p-8 hover:border-emerald-500/40 transition-colors">
               <div className="w-12 h-12 sm:w-14 sm:h-14 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-4 sm:mb-6">
                 <Database className="w-6 h-6 sm:w-7 sm:h-7 text-blue-400" />
               </div>
@@ -90,7 +90,7 @@ export default function About() {
             </motion.div>
 
             {/* Model 2: Forecasting (Prophet) */}
-            <motion.div variants={itemVariants} className="bg-gray-900/60 backdrop-blur-sm border border-emerald-500/20 rounded-3xl p-6 sm:p-8 relative overflow-hidden group hover:border-emerald-500/40 transition-colors">
+            <motion.div variants={itemVariants} className="bg-black/60 backdrop-blur-sm border border-emerald-500/20 rounded-3xl p-6 sm:p-8 relative overflow-hidden group hover:border-emerald-500/40 transition-colors">
               <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                 <Code2 className="w-20 h-20 sm:w-24 sm:h-24 text-emerald-500" />
               </div>
@@ -105,7 +105,7 @@ export default function About() {
             </motion.div>
 
             {/* Model 3: Anomaly Detection */}
-            <motion.div variants={itemVariants} className="bg-gray-900/60 backdrop-blur-sm border border-emerald-500/20 rounded-3xl p-6 sm:p-8 hover:border-emerald-500/40 transition-colors">
+            <motion.div variants={itemVariants} className="bg-black/60 backdrop-blur-sm border border-emerald-500/20 rounded-3xl p-6 sm:p-8 hover:border-emerald-500/40 transition-colors">
               <div className="w-12 h-12 sm:w-14 sm:h-14 bg-amber-500/10 rounded-2xl flex items-center justify-center mb-4 sm:mb-6">
                 <ShieldCheck className="w-6 h-6 sm:w-7 sm:h-7 text-amber-400" />
               </div>
@@ -186,7 +186,7 @@ export default function About() {
           <div className="relative lg:sticky lg:top-24 w-full">
             <div className="absolute inset-0 bg-emerald-500/20 blur-[80px] sm:blur-[100px] rounded-full opacity-20"></div>
             
-            <div className="relative bg-gray-900 border border-gray-800 rounded-3xl sm:rounded-[2.5rem] overflow-hidden">
+            <div className="relative bg-black/60 border border-gray-800 rounded-3xl sm:rounded-[2.5rem] overflow-hidden">
               {/* Header */}
               <div className="bg-gray-800/50 border-b border-gray-700 p-4 sm:p-6 flex items-center justify-between">
                 <div className="flex gap-1.5 sm:gap-2">
@@ -233,10 +233,9 @@ export default function About() {
           whileInView="visible"
           viewport={{ once: true }}
           variants={itemVariants}
-          className="text-center bg-gradient-to-br from-emerald-900/40 to-gray-900 border border-emerald-500/20 rounded-3xl sm:rounded-[3rem] p-8 sm:p-12 relative overflow-hidden"
+          className="text-center p-8 sm:p-12 relative overflow-hidden"
         >
-          <div className="absolute top-0 left-0 w-full h-full bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10"></div>
-          
+
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-4 sm:mb-6 relative z-10 px-2">
             Ready to Predict Your Financial Future?
           </h2>

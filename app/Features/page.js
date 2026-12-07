@@ -76,7 +76,7 @@ export default function Features() {
             className="relative w-full"
           >
             {/* Abstract UI Representation */}
-            <div className="bg-gray-800/50 backdrop-blur-xl border border-gray-700 rounded-3xl p-4 sm:p-8 shadow-2xl overflow-hidden relative">
+            <div className="bg-black/60 backdrop-blur-xl border border-gray-700 rounded-3xl p-4 sm:p-8 shadow-2xl overflow-hidden relative">
               {/* Background Glow Effect */}
               <div className="absolute top-0 right-0 w-48 sm:w-64 h-48 sm:h-64 bg-emerald-500/10 blur-[80px] rounded-full pointer-events-none"></div>
 
@@ -137,7 +137,7 @@ export default function Features() {
             transition={{ duration: 0.6 }}
             className="order-2 lg:order-1 relative w-full"
           >
-            <div className="bg-gray-800/50 backdrop-blur-xl border border-gray-700 rounded-3xl p-4 sm:p-8 shadow-2xl relative overflow-hidden">
+            <div className="bg-black/60 backdrop-blur-xl border border-gray-700 rounded-3xl p-4 sm:p-8 shadow-2xl relative overflow-hidden">
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-amber-500 to-transparent opacity-50"></div>
               
               <div className="space-y-4">
@@ -223,7 +223,7 @@ export default function Features() {
             <p className="text-gray-400 text-base sm:text-lg mb-6 leading-relaxed">
               Manual tagging is a thing of the past. Our Natural Language Processing engine interprets merchant names and descriptions to auto-sort your life.
             </p>
-            <div className="bg-gray-800/50 rounded-2xl p-4 sm:p-6 border border-gray-700">
+            <div className="bg-black/60 rounded-2xl p-4 sm:p-6 border border-gray-700">
               <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-4 mb-4">
                 <Search className="w-4 h-4 sm:w-5 sm:h-5 text-gray-500 flex-shrink-0" />
                 <span className="text-gray-400 font-mono text-xs sm:text-sm break-all">"uber_trip_nyc_2024..."</span>
@@ -259,7 +259,7 @@ export default function Features() {
         </div>
 
         {/* 5. CTA FOOTER */}
-        <div className="text-center mb-[5vh] bg-emerald-900/20 border border-emerald-500/20 rounded-3xl sm:rounded-[3rem] p-6 sm:p-12">
+        <div className="text-center mb-[5vh] p-6 sm:p-12">
           <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6 px-2">Experience the Power of Tri-Model AI</h2>
           <Link href="/Dashboard" className="inline-flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-emerald-500 hover:bg-emerald-400 text-gray-900 rounded-full font-bold text-base sm:text-lg transition-all transform hover:scale-105 shadow-lg shadow-emerald-500/20">
             Start Analyzing My Finances

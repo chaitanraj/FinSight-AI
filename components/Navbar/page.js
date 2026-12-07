@@ -57,7 +57,7 @@ const Page = () => {
   return (
     <div>
       <div className='flex justify-center relative z-[50]'>
-        <div className='border-b text-md font-normal border-emerald-700/30 bg-zinc-800/60 backdrop-blur-sm mt-[5vh] h-[8vh] w-[95vw] max-w-[150vh] rounded-3xl shadow-lg shadow-emerald-500/5 transition-all duration-300 hover:shadow-emerald-500/10'>
+        <div className='border-b text-md font-normal border-emerald-700/30 bg-black/45 backdrop-blur-sm mt-[5vh] h-[8vh] w-[95vw] max-w-[150vh] rounded-3xl shadow-lg shadow-emerald-500/5 transition-all duration-300 hover:shadow-emerald-500/10'>
           <div className="flex items-center h-full justify-between text-white px-4 sm:px-6">
             {/* Logo */}
             <div className='flex items-center h-full'>
@@ -65,9 +65,9 @@ const Page = () => {
                 <Image
                   src={"/logo2.png"}
                   alt="FinSight-AI Logo"
-                  className='h-24 sm:h-30 w-auto object-contain transition-transform duration-300 hover:scale-105'
-                  width={120}
-                  height={70}
+                  className='h-20 sm:h-24 w-auto object-contain transition-transform duration-300 hover:scale-105'
+                  width={1536}
+                  height={1024}
                 />
               </Link>
             </div>

@@ -299,7 +299,7 @@ export default function AddExpenseModal({ open, onClose, onSuccess, userId }) {
         <div className="flex gap-3 mt-6">
           <button
             onClick={onClose}
-            className="flex-1 bg-slate-800 cursor-pointer text-white text-sm font-medium px-4 py-3 rounded-lg hover:bg-slate-700 transition-colors border border-slate-700 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex-1 bg-[#343e4f] cursor-pointer text-white text-sm font-medium px-4 py-3 rounded-lg hover:bg-slate-700 transition-colors border border-slate-700 disabled:opacity-50 disabled:cursor-not-allowed"
             disabled={isSubmitting}
           >
             Cancel

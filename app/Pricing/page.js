@@ -49,7 +49,7 @@ export default function Pricing() {
           {/* TIER 1: Fin-Free */}
           <motion.div 
             variants={cardVariants}
-            className="bg-gray-800/40 backdrop-blur-sm border border-gray-700 rounded-3xl p-8 lg:p-10 relative overflow-hidden"
+            className="bg-black/60 backdrop-blur-sm border border-gray-700 rounded-3xl p-8 lg:p-10 relative overflow-hidden"
           >
             <div className="mb-6">
               <h3 className="text-2xl font-bold text-white mb-2">Fin-Free</h3>
@@ -98,7 +98,7 @@ export default function Pricing() {
           {/* TIER 2: Fin-PRO */}
           <motion.div 
             variants={cardVariants}
-            className="bg-gray-900/80 backdrop-blur-md border-2 border-emerald-500 rounded-3xl p-8 lg:p-10 relative transform md:-translate-y-4 shadow-2xl shadow-emerald-900/20"
+            className="bg-black/60 backdrop-blur-md border-2 border-emerald-500 rounded-3xl p-8 lg:p-10 relative transform md:-translate-y-4 shadow-2xl shadow-emerald-900/20"
           >
             {/* Popular Badge */}
             <div className="absolute top-0 right-0 bg-emerald-500 text-gray-900 text-xs font-bold px-4 py-1.5 rounded-bl-xl uppercase tracking-wider">
