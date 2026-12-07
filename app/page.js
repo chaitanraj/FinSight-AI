@@ -33,15 +33,15 @@ export default function Home() {
                 isVisible ? 'translate-x-0 opacity-100' : '-translate-x-10 opacity-0'
               }`}
             >
-              <div className="inline-block mb-6">
+              <div className="flex justify-center sm:inline-block mb-6">
                 <span className="px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-sm font-medium text-gray-200 shadow-sm border border-emerald-500/20">
                   AI-Powered Financial Intelligence
                 </span>
               </div>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+              <h1 className="text-center sm:text-left text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
                 Predict Your Spending, <span className="text-emerald-400">Master Your Future</span>
               </h1>
-              <p className="text-lg text-gray-300 mb-8 leading-relaxed">
+              <p className="text-center sm:text-left text-lg text-gray-300 mb-8 leading-relaxed">
                 FinSight AI goes beyond tracking. We use advanced AI to categorize expenses automatically, detect spending anomalies, and forecast your future financial health.
               </p>
 
