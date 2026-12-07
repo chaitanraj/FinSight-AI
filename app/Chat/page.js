@@ -404,7 +404,7 @@ const Chat = () => {
             <div ref={messagesEndRef} />
           </div>
 
-          <div className="border-t border-slate-800/80 bg-[#040706]/95 p-2.5 backdrop-blur-sm sm:p-4">
+          <div className="border-t border-slate-800/80 bg-[#040706]/95 px-2.5 pt-2.5 pb-1.5 backdrop-blur-sm sm:p-4">
             <div className="flex items-center gap-2">
               <div className="relative flex-1">
                 <input
@@ -420,7 +420,7 @@ const Chat = () => {
               </div>
               <button
                 type="button"
-                onClick={handleSend}
+                onClick={() => handleSend()}
                 disabled={!query.trim() || listening}
                 className="shrink-0 rounded-xl border border-emerald-800/45 bg-gradient-to-r from-emerald-800/90 to-teal-950/95 p-2.5 text-white sm:p-3 shadow-lg transition-all duration-200 hover:from-emerald-700/95 hover:to-teal-900/95 hover:shadow-[0_0_18px_rgba(16,185,129,0.2)] disabled:cursor-not-allowed disabled:opacity-40 active:scale-95"
               >
