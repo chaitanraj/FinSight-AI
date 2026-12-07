@@ -1,5 +1,5 @@
 "use client";
-import { Apple } from 'lucide-react';
+import { Apple, Loader2 } from 'lucide-react';
 import { FcGoogle } from "react-icons/fc";
 import Link from "next/link";
 import { FaApple } from "react-icons/fa";
@@ -16,6 +16,7 @@ function SignupPage() {
   const [password, setPassword] = useState("");
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const [isSyncing, setIsSyncing] = useState(false);
+  const [isSigningUp, setIsSigningUp] = useState(false);
   const hasSynced = useRef(false);
   const router = useRouter();
   const { login, isLoggedIn } = useContext(AuthContext);
@@ -103,6 +104,7 @@ function SignupPage() {
       toast.warn("Please fill in all fields");
       return;
     }
+    setIsSigningUp(true);
     try {
       const res = await fetch(`/api/signup`, {
         method: "POST",
@@ -120,10 +122,12 @@ function SignupPage() {
         router.push("/");
       } else {
         toast.error(data?.message || "Login failed");
+        setIsSigningUp(false);
       }
     } catch (err) {
       console.error("Error:", err);
       toast.error("Server error");
+      setIsSigningUp(false);
     }
   }
 
@@ -317,9 +321,17 @@ function SignupPage() {
                 </div>
                 <button
                   onClick={handleSubmit}
-                  className="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3 px-4 rounded-lg transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-lg shadow-emerald-500/20 mt-6"
+                  disabled={isSigningUp}
+                  className="w-full flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3 px-4 rounded-lg transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-lg shadow-emerald-500/20 mt-6 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:scale-100"
                 >
-                  Create Account
+                  {isSigningUp ? (
+                    <>
+                      <Loader2 className="w-5 h-5 animate-spin" />
+                      Creating account...
+                    </>
+                  ) : (
+                    "Create Account"
+                  )}
                 </button>
               </div>
 
