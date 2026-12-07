@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 const Footer = () => {
     return (
-        <footer className="relative bg-gradient-to-br from-gray-900 via-emerald-950 to-black text-white overflow-hidden border-t border-emerald-900/30">
+        <footer className="relative bg-gradient-to-br from-gray-900 via-emerald-950 to-[#081410] text-white overflow-hidden border-t border-emerald-900/30">
             <div className="relative max-w-7xl mx-auto px-6 py-8">
                 <div className="relative max-w-7xl mx-auto px-6 py-4">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
